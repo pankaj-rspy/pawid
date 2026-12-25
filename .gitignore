@@ -1,0 +1,9 @@
+# Competition data must never be redistributed (rules B.4.b)
+data/
+artifacts/
+.venv/
+__pycache__/
+.pytest_cache/
+kaggle.json
+.env
+local.mk

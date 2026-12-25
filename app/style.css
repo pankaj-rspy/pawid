@@ -1,0 +1,58 @@
+/* Lost-pet poster: white paper, heavy black type, one red. */
+:root { --ink:#141414; --paper:#fff; --red:#d7301f; --tint:#f3f1ec; --line:#c9c5bb; --soft:#5a564e; }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.0625rem/1.5 system-ui, sans-serif }
+.sim { margin:0; padding:.4rem 1rem; background:var(--ink); color:#fff; font-size:.875rem; text-align:center }
+header, main, footer { max-width:46rem; margin:auto; padding:1rem }
+header { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; align-items:baseline }
+.logo { font-weight:900; font-size:1.5rem; color:var(--red); text-decoration:none }
+nav { display:flex; flex-wrap:wrap; gap:0 1.25rem }
+nav a { color:var(--ink); padding:.5rem 0; text-decoration:none; border-bottom:3px solid transparent }
+nav a[aria-current] { border-color:var(--red); font-weight:700 }
+h1 { font-size:clamp(2.25rem, 9vw, 4rem); line-height:1; font-weight:900; letter-spacing:-.03em; margin:1.5rem 0 1rem; text-wrap:balance }
+h2 { font-size:1.5rem; line-height:1.2; font-weight:800; margin:2.5rem 0 1rem }
+dialog h2 { margin-top:0 }
+h3 { margin:0; font-size:1.375rem; font-weight:900; overflow-wrap:anywhere }
+.lead { font-size:1.25rem; max-width:34rem }
+.hint, .crop p { color:var(--soft); font-size:.9375rem; margin:.25rem 0 }
+form { display:grid; gap:1rem; max-width:34rem }
+label { font-weight:600 }
+input:not([type=radio],[type=range],[type=file]), textarea, select { display:block; width:100%; margin-top:.25rem; padding:.7rem; font:inherit; border:2px solid var(--ink); border-radius:0; background:#fff; color:var(--ink) }
+input[type=range] { width:100%; accent-color:var(--red) }
+input[type=radio] { width:1.2rem; height:1.2rem; accent-color:var(--red); vertical-align:-.15rem }
+fieldset { border:0; padding:0; margin:0 }
+legend { font-weight:600; padding:0 }
+.species label, .plans label { display:inline-block; padding:.6rem 1.25rem .6rem 0 }
+.file { display:block; border:2px dashed var(--ink); padding:1rem; cursor:pointer }
+.file input { display:block; width:100%; margin-top:.5rem; font:inherit; font-weight:400 }
+.crop canvas { display:block; max-width:100%; max-height:60vh; margin-bottom:.75rem; touch-action:none; cursor:move }
+button { justify-self:start; font:inherit; font-weight:700; padding:.75rem 1.25rem; border:2px solid var(--red); background:var(--red); color:#fff; cursor:pointer }
+button:hover { background:#b02415; border-color:#b02415 }
+button.plain { background:none; color:var(--ink); border-color:var(--ink) }
+button.plain:hover { background:var(--tint) }
+button:disabled { opacity:.55; cursor:wait }
+:focus-visible { outline:3px solid #1f6fd7; outline-offset:2px }
+.status { margin:0; min-height:1.5em } .status.error { color:var(--red); font-weight:600 }
+.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(13rem, 1fr)); gap:1.25rem; padding:0; list-style:none }
+.card { border:2px solid var(--ink); padding:.75rem; display:flex; flex-direction:column; gap:.6rem; align-items:start }
+.card img { width:100%; aspect-ratio:1; object-fit:cover; background:var(--tint); display:block }
+.card p { margin:0 }
+.card.lost { border-color:var(--red); border-width:4px }
+.tag { font-weight:700 } .tag.strong { color:var(--red) } .tag.weak { color:var(--soft) }
+.row { display:flex; flex-wrap:wrap; gap:.5rem } .row button, .row .add { padding:.45rem .75rem; font-size:.9375rem }
+.add { border:2px solid var(--ink); font-weight:700; cursor:pointer } .add input { position:absolute; opacity:0; width:1px; height:1px }
+.add:focus-within { outline:3px solid #1f6fd7; outline-offset:2px }
+.msg { background:var(--tint); padding:.6rem; width:100%; overflow-wrap:anywhere; white-space:pre-line }
+.empty { border:2px solid var(--line); padding:1rem; max-width:34rem }
+dl { display:grid; grid-template-columns:1fr auto; gap:.5rem 1rem; max-width:28rem; margin:1.5rem 0 }
+dd { margin:0; text-align:right; font-variant-numeric:tabular-nums }
+dl .big { font-weight:900; font-size:1.5rem; border-top:3px solid var(--ink); padding-top:.5rem }
+.samples { display:grid; grid-template-columns:repeat(auto-fill, minmax(5.5rem, 1fr)); gap:.6rem }
+.samples button { padding:0; border:2px solid var(--ink); background:none; width:100%; line-height:0 } .samples button:hover { border-color:var(--red) }
+.samples img { width:100%; aspect-ratio:1; object-fit:cover }
+#creditList { padding-left:1.1rem } #creditList li { margin:.5rem 0; overflow-wrap:anywhere }
+a { color:inherit } footer { margin-top:3rem; border-top:1px solid var(--line); font-size:.9375rem }
+table { border-collapse:collapse; width:100% } th, td { text-align:left; padding:.5rem .75rem .5rem 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+td.n, th.n { text-align:right; padding-right:0; font-variant-numeric:tabular-nums }
+dialog { border:3px solid var(--ink); padding:1.25rem; width:min(32rem, calc(100vw - 2rem)); color:var(--ink) } dialog::backdrop { background:rgba(20,20,20,.6) }
