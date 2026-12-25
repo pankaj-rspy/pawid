@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawID: lost pet matching that funds rescues</title>
+<meta name="description" content="Register your pet's photos. If they go missing, a finder's photo can lead back to you. Memberships fund rescues.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23d7301f'/><text x='16' y='23' font-size='19' font-weight='900' text-anchor='middle' fill='white' font-family='sans-serif'>P</text></svg>">
+</head>
+<body>
+<p class="sim">Demo. Payments are simulated, and pets and messages are saved only in this browser.</p>
+<header>
+  <a class="logo" href="#found">PawID</a>
+  <nav aria-label="Main">
+    <a href="#found">I found a pet</a>
+    <a href="#mine">My pets</a>
+    <a href="#fund">Rescue fund</a>
+  </nav>
+</header>
+<main>
+  <section id="found">
+    <h1>Found a pet?<br>Find their family.</h1>
+    <p class="lead">Take one photo. We compare it with pets reported missing. It's free, and your photo stays on your device.</p>
+    <form id="foundForm">
+      <fieldset class="species"><legend>It's a</legend>
+        <label><input type="radio" name="type" value="1" required> Dog</label>
+        <label><input type="radio" name="type" value="2"> Cat</label>
+      </fieldset>
+      <label>Where did you find it?
+        <select name="area"><option value="">Anywhere</option></select></label>
+      <label class="file">Choose a photo<input type="file" name="photo" accept="image/*" required></label>
+      <div class="crop" hidden>
+        <canvas tabindex="0" aria-label="Your photo. Drag or use the arrow keys to move the square over the animal."></canvas>
+        <label>Square size <input type="range" min="15" max="100" value="100"></label>
+        <p>Fit the square around the animal for a better match.</p>
+      </div>
+      <button>Search missing pets</button>
+      <p class="status" role="status"></p>
+    </form>
+    <div id="try"><h2>No photo handy? Try one of these</h2>
+      <p>Each shows an example pet on a different day from its registered photo. None of them is really missing.</p>
+      <div class="samples"></div></div>
+    <div id="results"></div>
+  </section>
+
+  <section id="mine" hidden>
+    <h1>My pets</h1>
+    <div id="pets"></div>
+    <h2>Register a pet</h2>
+    <form id="petForm">
+      <label>Name <input name="name" maxlength="40" required autocomplete="off"></label>
+      <fieldset class="species"><legend>Species</legend>
+        <label><input type="radio" name="type" value="1" required> Dog</label>
+        <label><input type="radio" name="type" value="2"> Cat</label>
+      </fieldset>
+      <label>Home area
+        <select name="area" required><option value="">Choose an area</option></select></label>
+      <label>A question only someone with your pet could answer
+        <input name="question" maxlength="120" required autocomplete="off" placeholder="What is written on the collar tag?"></label>
+      <p class="hint">Anyone who contacts you must answer this first. It helps you spot people who only pretend to have your pet, so ask about something your photos don't show.</p>
+      <label class="file">Choose a photo<input type="file" name="photo" accept="image/*" required></label>
+      <div class="crop" hidden>
+        <canvas tabindex="0" aria-label="Your photo. Drag or use the arrow keys to move the square over the animal."></canvas>
+        <label>Square size <input type="range" min="15" max="100" value="100"></label>
+        <p>Fit the square around your pet. You can add more photos afterwards.</p>
+      </div>
+      <button>Save pet</button>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+
+  <section id="fund" hidden>
+    <h1>Where the money goes</h1>
+    <p class="lead">Owners pay to protect their own pet. What's left after costs goes to rescues.</p>
+    <dl id="totals"></dl>
+    <h2>Payments</h2>
+    <div id="ledger"></div>
+    <p class="hint">Payment fees use Stripe Malaysia's listed rates for local cards and subscriptions: 3.7% + RM 1.00. We assume 5% of the rest covers running costs. In a live service, only verified shelters and rescuers could receive payouts.</p>
+  </section>
+  <section id="credits" hidden>
+    <h1>Photo credits</h1>
+    <p>Example photos come from Wikimedia Commons and were cropped and resized. Their owners and photographers have no connection with PawID.</p>
+    <ul id="creditList"></ul>
+  </section>
+</main>
+<footer><a href="#credits">Photo credits</a></footer>
+
+<dialog id="contact"><form method="dialog">
+  <h2></h2>
+  <p>The owner asks: <strong class="question"></strong></p>
+  <label>Your answer <input name="answer" maxlength="200" required></label>
+  <label>Message, with a way to reach you <textarea name="text" maxlength="500" rows="3" required></textarea></label>
+  <p class="hint">Meet in a public place. Never pay, or accept payment, to return a pet.</p>
+  <button value="send">Send to owner</button> <button value="cancel" class="plain" formnovalidate>Cancel</button>
+</form></dialog>
+
+<dialog id="join"><form method="dialog">
+  <h2></h2>
+  <fieldset class="plans"><legend>Choose what to pay each year</legend>
+    <label><input type="radio" name="plan" value="3600"> RM 36</label>
+    <label><input type="radio" name="plan" value="6000" checked> RM 60</label>
+    <label><input type="radio" name="plan" value="12000"> RM 120</label>
+  </fieldset>
+  <p>Yearly billing keeps payment fees low. Every amount gives the same protection. <strong class="share"></strong> of this payment goes to rescues.</p>
+  <p class="hint">Simulated checkout: no card is asked for and no money moves.</p>
+  <button value="pay">Simulate payment</button> <button value="cancel" class="plain" formnovalidate>Cancel</button>
+</form></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
